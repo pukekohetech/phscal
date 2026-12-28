@@ -1,18 +1,31 @@
-PHS Calendar Whiteboard - PWA install + reliability updates v5
+PHS Calendar Whiteboard
+=======================
+
+Open index.html to display the school calendar, weather and news reader.
+Use Back to return to the feed list on narrow screens.
+
+Data and maintenance
+--------------------
+- PHS Calendar.ics is the default calendar. Check .github/workflows/update-calendar.yml before editing the generated calendar.
+- rss-feeds.json controls news sources. standards-watch.json lists NZQA standards to follow.
+- updates.json supplies official updates. Check update_official_updates.py and .github/workflows/update-official-updates.yml if the feed stops refreshing.
+- README_FIRST.txt describes the reader layout. REPOSITORY_LAYOUT.txt covers the file structure.
+
+After changing a feed, reload the page, open a story and check both narrow and wide layouts. Verify the event date against the source calendar.
 
 Open index.html through a local web server or a hosted site for live calendar and live weather updates.
 
 Recommended local setup
 1. Open a terminal/command prompt in this folder.
 2. Run:
-   python3 -m http.server 8080
+   python3 -m http.server 8080 --bind 127.0.0.1
 3. Open:
    http://localhost:8080
 
 On Windows, if python3 is not recognised, try:
-   py -m http.server 8080
+   py -m http.server 8080 --bind 127.0.0.1
 
-Main changes in v4:
+Earlier release notes (v4):
 - Service worker install is more fault-tolerant, so one missing icon will not break the whole offline install.
 - Service worker registration errors now show as a visible notice instead of being silently hidden.
 - Calendar and weather requests now use a timeout so weak Wi-Fi does not leave refreshes hanging.
